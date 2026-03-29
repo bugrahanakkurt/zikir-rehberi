@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zikir Rehberi">
+<meta name="theme-color" content="#07060f">
+<meta name="description" content="99 Esmaül Hüsna ve Kur'ân-ı Kerîm'den seçme dualar, ebced değerleri ve hikmetleri.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+<title>Zikir Rehberi — Esmaül Hüsna & Kur'an Duaları</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lateef:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+:root {
+  --bg:       #07060f;
+  --bg2:      #0d0b1a;
+  --bg3:      #141228;
+  --bg4:      #1c1940;
+  --border:   rgba(180,150,255,0.12);
+  --border2:  rgba(180,150,255,0.25);
+  --gold:     #c9a84c;
+  --gold2:    #e8c97a;
+  --purple:   #9b7fe8;
+  --purple2:  #c4a8f0;
+  --purple3:  #7060b8;
+  --teal:     #4ecdc4;
+  --rose:     #e07a8a;
+  --text:     #e8e0f8;
+  --text2:    #a898d0;
+  --text3:    #6858a0;
+  --glow-g:   rgba(201,168,76,0.15);
+  --glow-p:   rgba(155,127,232,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background atmosphere ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(155,127,232,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(78,205,196,0.03) 0%, transparent 70%);
+}
+
+/* ── Geometric ornament lines ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.03;
+  background-image:
+    repeating-linear-gradient(45deg, var(--purple) 0, var(--purple) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 60px 60px;
+}
+
+.app { position: relative; z-index: 1; }
+
+/* ════════════════════════════
+   HEADER
+════════════════════════════ */
+.header {
+  text-align: center;
+  padding: 48px 24px 36px;
+  position: relative;
+}
+
+.header-bismillah {
+  font-family: 'Lateef', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--glow-g);
+  letter-spacing: 0.05em;
+  animation: fadeIn 1s ease both;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.header-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--purple2);
+  text-shadow: 0 0 20px var(--glow-p);
+  animation: fadeIn 1.2s ease both;
+}
+
+.header-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  color: var(--text3);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+  animation: fadeIn 1.4s ease both;
+}
+
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin: 20px auto 0;
+  animation: fadeIn 1.3s ease both;
+}
+.ornament-line { height: 1px; width: 100px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.ornament-gem {
+  width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(201,168,76,0.4);
+}
+
+/* ════════════════════════════
+   NAV TABS
+════════════════════════════ */
+.nav {
+  display: flex; justify-content: center; gap: 0;
+  margin: 0 auto 32px; max-width: 560px;
+  border: 1px solid var(--border2);
+  border-radius: 12px; overflow: hidden;
+  background: var(--bg2);
+  animation: fadeIn 1.5s ease both;
+}
+
+.nav-btn {
+  flex: 1; padding: 14px 20px;
+  background: transparent; border: none; cursor: pointer;
+  color: var(--text3); font-family: 'Cinzel', serif;
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  transition: all 0.3s ease; position: relative;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.nav-btn + .nav-btn { border-left: 1px solid var(--border); }
+
+.nav-btn .nav-icon { font-size: 1rem; }
+
+.nav-btn.active {
+  color: var(--gold);
+  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(155,127,232,0.08));
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 20%; right: 20%; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  border-radius: 2px;
+}
+
+.nav-btn:hover:not(.active) { color: var(--text2); background: rgba(255,255,255,0.03); }
+
+/* ════════════════════════════
+   PANEL CONTAINER
+════════════════════════════ */
+.panel { display: none; animation: slideIn 0.4s ease both; padding: 0 16px 60px; }
+.panel.active { display: block; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════
+   SEARCH & FILTER BAR
+════════════════════════════ */
+.toolbar {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  max-width: 1100px; margin: 0 auto 16px;
+  align-items: stretch;
+}
+
+.search-wrap { flex: 1; min-width: 200px; position: relative; }
+.search-wrap input {
+  width: 100%;
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text); padding: 10px 14px 10px 40px;
+  font-family: 'Crimson Pro', serif; font-size: 1rem;
+  border-radius: 8px; outline: none; transition: border-color 0.3s;
+}
+.search-wrap input:focus { border-color: var(--purple); }
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--text3); pointer-events: none; font-size: 0.85rem;
+}
+
+.filter-select {
+  padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--purple2); font-family: 'Crimson Pro', serif; font-size: 0.95rem;
+  border-radius: 8px; outline: none; cursor: pointer;
+}
+.filter-select:focus { border-color: var(--purple); }
+
+.stats-bar {
+  max-width: 1100px; margin: 0 auto 16px;
+  font-size: 0.82rem; color: var(--text3);
+  display: flex; align-items: center; gap: 10px;
+}
+.stats-count { color: var(--gold); font-family: 'Cinzel', serif; font-weight: 600; }
+
+/* ════════════════════════════
+   TABLE WRAPPER
+════════════════════════════ */
+.table-wrap {
+  max-width: 1100px; margin: 0 auto;
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; overflow-x: auto;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+
+thead tr {
+  background: linear-gradient(135deg, var(--bg3), var(--bg4));
+  border-bottom: 1px solid var(--border2);
+}
+
+th {
+  padding: 12px 11px; text-align: left;
+  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  letter-spacing: 0.1em; color: var(--purple2); font-weight: 400;
+  white-space: nowrap;
+}
+th:first-child, td:first-child { text-align: center; width: 34px; }
+
+tbody tr { border-bottom: 1px solid rgba(180,150,255,0.05); transition: background 0.2s; }
+tbody tr:hover { background: rgba(155,127,232,0.06); }
+tbody tr.hidden { display: none; }
+
+td { padding: 10px 11px; vertical-align: top; line-height: 1.6; }
+
+/* cell types */
+.c-no   { color: var(--text3); font-size: 0.75rem; }
+.c-name { color: var(--gold2); font-weight: 600; white-space: nowrap; }
+.c-sure { color: var(--purple2); font-weight: 600; white-space: nowrap; font-size: 0.82rem; }
+.c-ref  { color: var(--teal); font-size: 0.78rem; white-space: nowrap; }
+.c-ar   {
+  font-family: 'Lateef', serif; font-size: 1.2rem; color: #f0e8ff;
+  direction: rtl; text-align: right; min-width: 200px; line-height: 1.9;
+}
+.c-mean { color: var(--text2); font-style: italic; font-size: 0.82rem; }
+.c-meal { color: var(--text2); font-style: italic; font-size: 0.82rem; min-width: 180px; }
+.c-ebced { text-align: center; font-family: 'Cinzel', serif; font-weight: 600; }
+.c-adet  { text-align: center; font-family: 'Cinzel', serif; color: #7ec8a0; font-weight: 600; }
+.c-fayda { color: var(--text); font-size: 0.81rem; min-width: 200px; }
+
+/* ebced color scale */
+.ebced-1 { color: #7ec8a0; }
+.ebced-2 { color: var(--gold); }
+.ebced-3 { color: #e07a5f; }
+.ebced-4 { color: #c77dff; }
+
+/* ════════════════════════════
+   BADGES
+════════════════════════════ */
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 20px;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
+}
+/* Esma categories */
+.b-rahmet  { background:#1a2a1a; color:#7ec8a0; }
+.b-ilim    { background:#0a1a2a; color:#70b4d4; }
+.b-ruzik   { background:#2a1a08; color:#d4a060; }
+.b-kudret  { background:#1a1a2a; color:#9090d4; }
+.b-celal   { background:#2a0a2a; color:#c070d4; }
+/* Dua categories */
+.b-koruma  { background:#0a1a2a; color:#7ab4f0; }
+.b-tevbe   { background:#0a2a1a; color:#70c49a; }
+.b-hidayet { background:#1a0a2a; color:#b070d4; }
+.b-sabir   { background:#2a2a0a; color:#c4c060; }
+.b-sifa    { background:#0a2a2a; color:#60c4c0; }
+.b-nesil   { background:#0a2a0a; color:#80d480; }
+.b-tevekk  { background:#181828; color:#9898d8; }
+.b-hamd    { background:#2a1a08; color:#d4a080; }
+.b-dua     { background:#2a0a1a; color:#d080b0; }
+
+/* ════════════════════════════
+   SECTION HEADS (dua table)
+════════════════════════════ */
+.sh td {
+  background: var(--bg4) !important;
+  color: var(--purple); font-family: 'Cinzel', serif;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 7px 11px; border-top: 1px solid var(--border2);
+}
+
+/* ════════════════════════════
+   DETAIL DRAWER (click to expand)
+════════════════════════════ */
+tbody tr.data-row { cursor: pointer; }
+tbody tr.data-row:hover { background: rgba(155,127,232,0.08); }
+.detail-row { display: none; }
+.detail-row.open { display: table-row; }
+.detail-cell {
+  padding: 0 11px 16px 34px;
+  background: rgba(155,127,232,0.04);
+  border-bottom: 1px solid var(--border);
+}
+.detail-inner {
+  border-left: 2px solid var(--purple3);
+  padding: 12px 16px; margin-top: 8px;
+  font-size: 0.88rem; line-height: 1.7; color: var(--text2);
+  border-radius: 0 6px 6px 0;
+}
+.detail-inner strong { color: var(--gold); }
+.detail-ar {
+  font-family: 'Lateef', serif; font-size: 1.4rem;
+  direction: rtl; color: #f0e8ff; display: block;
+  margin-bottom: 8px; text-align: right; line-height: 2;
+}
+
+/* ════════════════════════════
+   FOOTER NOTE
+════════════════════════════ */
+.foot-note {
+  max-width: 1100px; margin: 24px auto 0;
+  padding: 16px 20px;
+  border-left: 2px solid var(--gold);
+  background: rgba(201,168,76,0.04);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem; color: var(--text3); line-height: 1.8;
+}
+.foot-note strong { color: var(--gold); }
+
+/* ════════════════════════════
+   ANIMATIONS
+════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════
+   RESPONSIVE
+════════════════════════════ */
+@media (max-width: 600px) {
+  .c-mean, .c-meal { display: none; }
+  .nav-btn .nav-label { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <span class="header-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-gem"></div>
+    <div class="ornament-line"></div>
+  </div>
+  <h1 class="header-title">ZİKİR REHBERİ</h1>
+  <p class="header-sub">Esmaül Hüsna · Kur'ân Duaları · Ebced · Hikmet</p>
+</header>
+
+<!-- ── NAV TABS ── -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="switchTab('esma', this)">
+    <span class="nav-icon">✦</span>
+    <span class="nav-label">ESMAÜL HÜSNA</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('dua', this)">
+    <span class="nav-icon">☽</span>
+    <span class="nav-label">KUR'ÂN DUALARI</span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════
+     PANEL 1 — ESMAÜL HÜSNA
+════════════════════════════ -->
+<div id="panel-esma" class="panel active">
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="esma-search" placeholder="İsim veya anlam ile ara…" oninput="filterEsma()">
+    </div>
+    <select class="filter-select" id="esma-cat" onchange="filterEsma()">
+      <option value="">— Tüm Kategoriler —</option>
+      <option value="rahmet">Rahmet / Şifâ</option>
+      <option value="ilim">İlim / Hikmet</option>
+      <option value="ruzik">Rızık / Bereket</option>
+      <option value="kudret">Kudret / Koruma</option>
+      <option value="celal">Celal / Yücelik</option>
+    </select>
+  </div>
+
+  <div class="stats-bar">
+    <span>Gösterilen:</span>
+    <span class="stats-count" id="esma-count">99</span>
+    <span>isim</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="esma-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>İsim</th>
+          <th>Kategori</th>
+          <th>Arapça</th>
+          <th>Anlamı</th>
+          <th>Ebced</th>
+          <th>Okuma Adedi</th>
+          <th>Faydası</th>
+        </tr>
+      </thead>
+      <tbody id="esma-body"></tbody>
+    </table>
+  </div>
+
+  <div class="foot-note">
+    <strong>⚠️ Not:</strong> Ebced değerleri ve okuma adetleri klasik tasavvuf kaynaklarına dayanmaktadır; farklı kaynaklarda farklı rivayetler mevcuttur. Niyet Allah rızası olmalı; abdestli, kıbleye dönük, sükûnet içinde — mümkünse seher vakti okunması tavsiye edilmiştir.
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PANEL 2 — KUR'AN DUALARI
+════════════════════════════ -->
+<div id="panel-dua" class="panel">
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="dua-search" placeholder="Dua, peygamber adı veya konu ile ara…" oninput="filterDua()">
+    </div>
+    <select class="filter-select" id="dua-cat" onchange="filterDua()">
+      <option value="">— Tüm Konular —</option>
+      <option value="hidayet">Hidayet / İman</option>
+      <option value="tevbe">Tevbe / Af</option>
+      <option value="koruma">Koruma / Sığınma</option>
+      <option value="ruzik">Rızık / Bereket</option>
+      <option value="sabir">Sabır / Güç</option>
+      <option value="sifa">Şifâ / Dert</option>
+      <option value="nesil">Nesil / Aile</option>
+      <option value="tevekk">Tevekkül / Teslim</option>
+      <option value="hamd">Hamd / Şükür</option>
+      <option value="dua">Genel Dua</option>
+    </select>
+  </div>
+
+  <div class="stats-bar">
+    <span>Gösterilen:</span>
+    <span class="stats-count" id="dua-count">100</span>
+    <span>dua</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="dua-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Sûre</th>
+          <th>Ayet</th>
+          <th>Konu</th>
+          <th>Arapça</th>
+          <th>Türkçe Meali</th>
+          <th>Hikmet &amp; Faydası</th>
+        </tr>
+      </thead>
+      <tbody id="dua-body"></tbody>
+    </table>
+  </div>
+
+  <div class="foot-note">
+    <strong>⭐ En Çok Tavsiye Edilenler:</strong> Duâ-yı Yûnus (21:87) · Rabbişrahlî (20:25-28) · Bakara Son Ayetleri (2:285-286) · Kehf Ashabı (18:10) · Hz. İbrahim'in Duaları (14:35-41) · Fâtiha (1:1-7) · Ana-baba Duası (17:24)
+  </div>
+</div>
+
+</div><!-- .app -->
+
+<script>
+/* ══════════════════════════════════════
+   DATA — ESMAÜL HÜSNA
+══════════════════════════════════════ */
+var esmaData = [
+  {no:1,tr:"Allah",ar:"اللَّهُ",mean:"Bütün güzel isimleri câmi Yüce İsim",ebced:66,adet:66,cat:"celal",fayda:"Her gün 66 kez okuyanın kalbi nûrlanır, mânevî perdeler kalkar."},
+  {no:2,tr:"Er-Rahmân",ar:"الرَّحْمَنُ",mean:"Dünyada herkese merhamet eden",ebced:299,adet:298,cat:"rahmet",fayda:"Kalp darlığını giderir; hüzün ve sıkıntıya şifâdır."},
+  {no:3,tr:"Er-Rahîm",ar:"الرَّحِيمُ",mean:"Âhirette müminlere özel merhamet eden",ebced:258,adet:258,cat:"rahmet",fayda:"Halkın sevgi ve muhabbetini kazandırır; soğuk ilişkileri ısıtır."},
+  {no:4,tr:"El-Melik",ar:"الْمَلِكُ",mean:"Mutlak hükümdar, gerçek sahip",ebced:90,adet:90,cat:"celal",fayda:"Dünyevî kısıtlamalardan kurtulmaya, izzetli olmaya yardımcı olur."},
+  {no:5,tr:"El-Kuddûs",ar:"الْقُدُّوسُ",mean:"Her türlü eksiklikten münezzeh, pâk",ebced:170,adet:170,cat:"celal",fayda:"Kalpteki vesveseyi giderir; rûhî arınma sağlar."},
+  {no:6,tr:"Es-Selâm",ar:"السَّلَامُ",mean:"Selâmet veren, her türlü afetten koruyan",ebced:131,adet:131,cat:"kudret",fayda:"Hastalıktan şifâ; seyahatte korunma için okunur."},
+  {no:7,tr:"El-Mü'min",ar:"الْمُؤْمِنُ",mean:"İman veren, güven duygusu bahşeden",ebced:137,adet:137,cat:"kudret",fayda:"Korkuyu ve güvensizliği giderir; kalbe emniyet verir."},
+  {no:8,tr:"El-Müheymin",ar:"الْمُهَيْمِنُ",mean:"Her şeyi gözeten, hâkimiyet sahibi",ebced:145,adet:145,cat:"kudret",fayda:"Hâfıza güçlenir; zikir derinleşir ve korunma artar."},
+  {no:9,tr:"El-Azîz",ar:"الْعَزِيزُ",mean:"Her şeye gâlip, karşı konulmaz",ebced:94,adet:94,cat:"celal",fayda:"Zilletten kurtulmak, izzet ve saygınlık kazanmak için."},
+  {no:10,tr:"El-Cebbâr",ar:"الْجَبَّارُ",mean:"İradesini her şeyde geçiren",ebced:206,adet:206,cat:"celal",fayda:"Zalimlere karşı korunma; kırık gönülleri onarır."},
+  {no:11,tr:"El-Mütekebbir",ar:"الْمُتَكَبِّرُ",mean:"Büyüklük yalnız kendine yakışan",ebced:662,adet:662,cat:"celal",fayda:"Kibri kırar; tevâzuu ve hakiki büyüklüğü kazandırır."},
+  {no:12,tr:"El-Hâlık",ar:"الْخَالِقُ",mean:"Yoktan yaratan",ebced:731,adet:731,cat:"celal",fayda:"Yaratıcı ilhama açılmak, engellerin kalkması için."},
+  {no:13,tr:"El-Bâri'",ar:"الْبَارِئُ",mean:"Her şeyi bozukluktan sâlim biçimlendiren",ebced:213,adet:213,cat:"celal",fayda:"Hastalığın iyileşmesine niyet edilerek her gün okunur."},
+  {no:14,tr:"El-Musavvir",ar:"الْمُصَوِّرُ",mean:"Dilediği sureti veren, şekillendiren",ebced:336,adet:336,cat:"celal",fayda:"Evlat sahibi olmak isteyenlerin okuması tavsiye edilir."},
+  {no:15,tr:"El-Gaffâr",ar:"الْغَفَّارُ",mean:"Günahları çokça örten ve bağışlayan",ebced:1281,adet:1281,cat:"rahmet",fayda:"Tevbe esnasında çok okunur; günahların affı için."},
+  {no:16,tr:"El-Kahhâr",ar:"الْقَهَّارُ",mean:"Her şeye hükmeden, ezip geçen",ebced:306,adet:306,cat:"celal",fayda:"Nefsin kötü arzularını kırmak; isyanı yenmek için."},
+  {no:17,tr:"El-Vehhâb",ar:"الْوَهَّابُ",mean:"Karşılıksız, bol bol ihsan eden",ebced:14,adet:14,cat:"ruzik",fayda:"Rızık darlığında ve ilim talebinde okunur."},
+  {no:18,tr:"Er-Rezzâk",ar:"الرَّزَّاقُ",mean:"Rızıkları yaratan ve ulaştıran",ebced:308,adet:308,cat:"ruzik",fayda:"Geçim sıkıntısını gidermek; bereketi artırmak için."},
+  {no:19,tr:"El-Fettâh",ar:"الْفَتَّاحُ",mean:"Her türlü hayra kapı açan",ebced:489,adet:489,cat:"ruzik",fayda:"Kapalı kapıları açar; işlerin kolaylaşması için."},
+  {no:20,tr:"El-Alîm",ar:"الْعَلِيمُ",mean:"Gizli-açık her şeyi bilen",ebced:150,adet:150,cat:"ilim",fayda:"İlim ve irfan artışı; sınavlarda hafıza için."},
+  {no:21,tr:"El-Kâbız",ar:"الْقَابِضُ",mean:"Daraltan, tutan, rızkı kısan",ebced:903,adet:903,cat:"celal",fayda:"Nefsin azgınlığını frenlemek; kanaati artırmak için."},
+  {no:22,tr:"El-Bâsıt",ar:"الْبَاسِطُ",mean:"Genişleten, rızkı ve rahmeti yayan",ebced:72,adet:72,cat:"ruzik",fayda:"Rızık ve kalp genişliği; sıkıntıyı ferahlığa çevirmek için."},
+  {no:23,tr:"El-Hâfıd",ar:"الْخَافِضُ",mean:"Alçalması gerekeni alçaltan",ebced:1481,adet:1481,cat:"celal",fayda:"Zalimleri zelil kılmak; haksızlığa uğrayanlar için."},
+  {no:24,tr:"Er-Râfi'",ar:"الرَّافِعُ",mean:"Yükseltmesi gerekeni yükselten",ebced:351,adet:351,cat:"celal",fayda:"Makam yükseltmesi; haksız yere alçaltılanlara."},
+  {no:25,tr:"El-Muizz",ar:"الْمُعِزُّ",mean:"Dilediğine izzet ve şeref veren",ebced:117,adet:117,cat:"celal",fayda:"İtibar ve saygınlık için Pazartesi günleri okunur."},
+  {no:26,tr:"El-Müzill",ar:"الْمُذِلُّ",mean:"Dilediğini zelil eden",ebced:770,adet:770,cat:"celal",fayda:"Kibrî nefsi kırmak; zalimlerin şerrinden korunmak."},
+  {no:27,tr:"Es-Semî'",ar:"السَّمِيعُ",mean:"Her şeyi işiten",ebced:180,adet:180,cat:"celal",fayda:"Duaların kabul olması; işitme sağlığı için."},
+  {no:28,tr:"El-Basîr",ar:"الْبَصِيرُ",mean:"Her şeyi gören",ebced:302,adet:302,cat:"celal",fayda:"Basiret ve ferâset; göz sağlığı için."},
+  {no:29,tr:"El-Hakem",ar:"الْحَكَمُ",mean:"Hükmeden, yargılayan",ebced:68,adet:68,cat:"ilim",fayda:"Anlaşmazlıkların çözümü; adil hüküm için."},
+  {no:30,tr:"El-Adl",ar:"الْعَدْلُ",mean:"Son derece adaletli olan",ebced:104,adet:104,cat:"ilim",fayda:"Haksızlığa uğrayanların sığındığı isimdir."},
+  {no:31,tr:"El-Latîf",ar:"اللَّطِيفُ",mean:"İnce, lütûf sahibi; gizli sırları bilen",ebced:129,adet:129,cat:"rahmet",fayda:"Gizli lütufları açmak; güçlüklerin kolaylığa dönmesi."},
+  {no:32,tr:"El-Habîr",ar:"الْخَبِيرُ",mean:"Her şeyin iç yüzünden haberdar",ebced:812,adet:812,cat:"ilim",fayda:"Gizli gerçekleri anlamak; sezgi ve iç görü için."},
+  {no:33,tr:"El-Halîm",ar:"الْحَلِيمُ",mean:"Yumuşak huylu, cezayı acele etmeyen",ebced:88,adet:88,cat:"rahmet",fayda:"Öfkeyi yatıştırmak; sabır ve hilm kazanmak için."},
+  {no:34,tr:"El-Azîm",ar:"الْعَظِيمُ",mean:"Her bakımdan büyüklük sahibi",ebced:1020,adet:1000,cat:"celal",fayda:"Büyük sıkıntıları gidermek; azamet ve heybet için."},
+  {no:35,tr:"El-Gafûr",ar:"الْغَفُورُ",mean:"Günahları son derece bağışlayan",ebced:1286,adet:1000,cat:"rahmet",fayda:"İstiğfar ile birlikte okunursa günahlar dökülür."},
+  {no:36,tr:"Eş-Şekûr",ar:"الشَّكُورُ",mean:"Az ameli çok mükâfatla karşılayan",ebced:526,adet:526,cat:"rahmet",fayda:"Şükür halini artırmak; bereketleri çoğaltmak için."},
+  {no:37,tr:"El-Alî",ar:"الْعَلِيُّ",mean:"Pek yüce olan",ebced:110,adet:110,cat:"celal",fayda:"Yücelik ve mânevî yükseliş için her gün okunur."},
+  {no:38,tr:"El-Kebîr",ar:"الْكَبِيرُ",mean:"Pek büyük olan",ebced:232,adet:232,cat:"celal",fayda:"Saygınlık ve büyüklük; manevi makam için."},
+  {no:39,tr:"El-Hafîz",ar:"الْحَفِيظُ",mean:"Her şeyi koruyan ve muhafaza eden",ebced:998,adet:998,cat:"kudret",fayda:"Koruma; eşya, can ve ailenin muhafazası için."},
+  {no:40,tr:"El-Mukît",ar:"الْمُقِيتُ",mean:"Her canlının rızkını veren",ebced:550,adet:550,cat:"ruzik",fayda:"Rızık kapılarını açmak; bedenî ve ruhî gıda için."},
+  {no:41,tr:"El-Hasîb",ar:"الْحَسِيبُ",mean:"Her şeyin hesabını gören, yeterli olan",ebced:80,adet:80,cat:"ilim",fayda:"Haksızlık karşısında Allah'a havale; hesap bilinci."},
+  {no:42,tr:"El-Celîl",ar:"الْجَلِيلُ",mean:"Azamet ve yücelik sahibi",ebced:73,adet:73,cat:"celal",fayda:"Heybet ve vakar kazanmak; kalbi tazimle doldurmak."},
+  {no:43,tr:"El-Kerîm",ar:"الْكَرِيمُ",mean:"Pek cömert, şerefli",ebced:270,adet:270,cat:"rahmet",fayda:"Cömertlik; mal ve ahlak güzelliği için."},
+  {no:44,tr:"Er-Rakîb",ar:"الرَّقِيبُ",mean:"Her şeyi gözetleyen",ebced:312,adet:312,cat:"kudret",fayda:"Allah gözetiminde olma bilincini uyandırır."},
+  {no:45,tr:"El-Mucîb",ar:"الْمُجِيبُ",mean:"Duaları kabul eden",ebced:55,adet:55,cat:"rahmet",fayda:"Duaların kabulü; karşılık alamayan dilekler için."},
+  {no:46,tr:"El-Vâsi'",ar:"الْوَاسِعُ",mean:"Rahmeti ve ilmi geniş olan",ebced:137,adet:137,cat:"ruzik",fayda:"Darlık anında; kalp ve rızık genişliği için."},
+  {no:47,tr:"El-Hakîm",ar:"الْحَكِيمُ",mean:"Her işi hikmetli, hüküm sahibi",ebced:78,adet:78,cat:"ilim",fayda:"Hikmet ve doğru karar verme; ilmî meselelerde."},
+  {no:48,tr:"El-Vedûd",ar:"الْوَدُودُ",mean:"Sevgisi sonsuz, sevilmeyi hak eden",ebced:20,adet:1000,cat:"rahmet",fayda:"Kalpler arasında muhabbet; soğuk ilişkileri ısıtmak."},
+  {no:49,tr:"El-Mecîd",ar:"الْمَجِيدُ",mean:"Şan ve şerefi yüce",ebced:57,adet:57,cat:"celal",fayda:"Şeref ve saygınlık; soylu karakter için."},
+  {no:50,tr:"El-Bâis",ar:"الْبَاعِثُ",mean:"Ölüleri dirilten, peygamber gönderen",ebced:573,adet:573,cat:"celal",fayda:"Uyku ve gaflet halinden uyanmak; mânevî diriliş için."},
+  {no:51,tr:"Eş-Şehîd",ar:"الشَّهِيدُ",mean:"Her şeye şahit olan",ebced:319,adet:319,cat:"ilim",fayda:"Gizli kalan haksızlıkların ortaya çıkması için."},
+  {no:52,tr:"El-Hak",ar:"الْحَقُّ",mean:"Varlığı zorunlu, değişmez gerçek",ebced:108,adet:108,cat:"celal",fayda:"Hakikat arayışı; bâtıldan hakkı ayırt etmek için."},
+  {no:53,tr:"El-Vekîl",ar:"الْوَكِيلُ",mean:"Her şeyin işini üstlenen, tevekkülün mercii",ebced:66,adet:66,cat:"kudret",fayda:"Tevekkül için; meşakkatli işleri Allah'a bırakmak."},
+  {no:54,tr:"El-Kavî",ar:"الْقَوِيُّ",mean:"Sonsuz güç sahibi",ebced:116,adet:116,cat:"celal",fayda:"Zayıflık ve çaresizlik anında güç ve kuvvet için."},
+  {no:55,tr:"El-Metîn",ar:"الْمَتِينُ",mean:"Pek güçlü, sağlam",ebced:500,adet:500,cat:"celal",fayda:"Kararlılık ve metanet; zorluklarda yılmamak için."},
+  {no:56,tr:"El-Velî",ar:"الْوَلِيُّ",mean:"Müminlerin dostu, yardımcısı",ebced:46,adet:46,cat:"rahmet",fayda:"Allah'a yakınlık ve mânevî velayet için."},
+  {no:57,tr:"El-Hamîd",ar:"الْحَمِيدُ",mean:"Her türlü övgüye lâyık",ebced:62,adet:62,cat:"rahmet",fayda:"Şükrü artırmak; övgüye değer güzel ahlak için."},
+  {no:58,tr:"El-Muhsî",ar:"الْمُحْصِي",mean:"Her şeyi sayan ve belgeleyen",ebced:148,adet:148,cat:"ilim",fayda:"Hafıza ve dikkat; hesap bilinciyle yaşamak için."},
+  {no:59,tr:"El-Mübdi'",ar:"الْمُبْدِئُ",mean:"Yaratmayı ilk başlatan",ebced:56,adet:56,cat:"celal",fayda:"Yeni başlangıçlar; işlerin temeline bereket için."},
+  {no:60,tr:"El-Muîd",ar:"الْمُعِيدُ",mean:"Yarattığını yok edip yeniden dirilten",ebced:124,adet:124,cat:"celal",fayda:"Kaybedilen şeylerin geri gelmesi için."},
+  {no:61,tr:"El-Muhyî",ar:"الْمُحْيِي",mean:"Hayat veren",ebced:68,adet:68,cat:"rahmet",fayda:"Ruhî ihya; ölü kalplerin dirilmesi için."},
+  {no:62,tr:"El-Mümît",ar:"الْمُمِيتُ",mean:"Öldüren",ebced:490,adet:490,cat:"celal",fayda:"Nefsi ölümlülük bilinciyle terbiye etmek için."},
+  {no:63,tr:"El-Hayy",ar:"الْحَيُّ",mean:"Ebedî diri olan",ebced:18,adet:18,cat:"celal",fayda:"Ruhsal dirilik; her büyük sıkıntıda sığınak."},
+  {no:64,tr:"El-Kayyûm",ar:"الْقَيُّومُ",mean:"Kâinatı ayakta tutan",ebced:156,adet:156,cat:"celal",fayda:"Ayakta durmak için güç; her sıkıntıya karşı."},
+  {no:65,tr:"El-Vâcid",ar:"الْوَاجِدُ",mean:"Her istediğini bulan, zengin",ebced:14,adet:14,cat:"ruzik",fayda:"İhtiyaçları karşılamak; kaybolananları bulmak için."},
+  {no:66,tr:"El-Mâcid",ar:"الْمَاجِدُ",mean:"Şerefli ve cömert",ebced:48,adet:48,cat:"celal",fayda:"Şeref ve kerem; karakter güzelliği için."},
+  {no:67,tr:"El-Vâhid",ar:"الْوَاحِدُ",mean:"Birliği her şeyde tecelli eden, tek",ebced:19,adet:19,cat:"celal",fayda:"Tevhidi pekiştirmek; kalpteki ikiliği gidermek için."},
+  {no:68,tr:"Es-Samed",ar:"الصَّمَدُ",mean:"Her şey O'na muhtaç, hiçbir şeye muhtaç olmayan",ebced:134,adet:134,cat:"celal",fayda:"İhtiyaçsızlık; sadece Allah'a sığınmak için."},
+  {no:69,tr:"El-Kâdir",ar:"الْقَادِرُ",mean:"Her şeye gücü yeten",ebced:305,adet:305,cat:"celal",fayda:"İmkânsız görüneni mümkün kılmak için."},
+  {no:70,tr:"El-Muktedir",ar:"الْمُقْتَدِرُ",mean:"Güç ve kudretin gerçek sahibi",ebced:744,adet:744,cat:"celal",fayda:"Büyük engeller için; mutlak kudrete sığınmak."},
+  {no:71,tr:"El-Mukaddim",ar:"الْمُقَدِّمُ",mean:"Dilediğini öne geçiren",ebced:184,adet:184,cat:"celal",fayda:"Yarışma ve sınavlarda önde olmak için."},
+  {no:72,tr:"El-Muahhir",ar:"الْمُؤَخِّرُ",mean:"Dilediğini geriye bırakan",ebced:846,adet:846,cat:"celal",fayda:"Nefsi dizginlemek; aceleciliği terk etmek için."},
+  {no:73,tr:"El-Evvel",ar:"الْأَوَّلُ",mean:"Her şeyden önce var olan",ebced:37,adet:37,cat:"celal",fayda:"Her işin başına Allah adıyla başlamanın zikri."},
+  {no:74,tr:"El-Âhir",ar:"الْآخِرُ",mean:"Her şeyden sonra var olacak",ebced:801,adet:801,cat:"celal",fayda:"Son nefeste imanla ölmek; hüsnü hâtime duası."},
+  {no:75,tr:"Ez-Zâhir",ar:"الظَّاهِرُ",mean:"Varlığı her şeyle açıkça belli olan",ebced:1106,adet:1000,cat:"celal",fayda:"İnsanlar arasında itibar ve görünürlük için."},
+  {no:76,tr:"El-Bâtın",ar:"الْبَاطِنُ",mean:"Gizliliği her şeyden derin olan",ebced:62,adet:62,cat:"ilim",fayda:"Sırların açılması; bâtınî ilme yönelmek için."},
+  {no:77,tr:"El-Vâlî",ar:"الْوَالِي",mean:"Kâinatı yöneten",ebced:47,adet:47,cat:"celal",fayda:"İşlerin yönetilmesi; fırsatların el vermesi için."},
+  {no:78,tr:"El-Müteâlî",ar:"الْمُتَعَالِي",mean:"Her sıfatın üstünde yüce olan",ebced:551,adet:551,cat:"celal",fayda:"Mânevî yükseliş; kibri ve gafleti kırmak için."},
+  {no:79,tr:"El-Berr",ar:"الْبَرُّ",mean:"İyilik ve ihsanı bol olan",ebced:202,adet:202,cat:"rahmet",fayda:"Ebeveynlere iyilik; ihsan üzere yaşamak için."},
+  {no:80,tr:"Et-Tevvâb",ar:"التَّوَّابُ",mean:"Tevbeleri çok kabul eden",ebced:409,adet:409,cat:"rahmet",fayda:"Tevbe ve istiğfar; günahtan dönüş için."},
+  {no:81,tr:"El-Müntekim",ar:"الْمُنْتَقِمُ",mean:"Haksızlığa uğrayanın hakkını alan",ebced:630,adet:630,cat:"celal",fayda:"Zulüm karşısında Allah'a havale; adalet için."},
+  {no:82,tr:"El-Afüvv",ar:"الْعَفُوُّ",mean:"Günahları silen, affedici",ebced:156,adet:156,cat:"rahmet",fayda:"İç huzur; affetme gücü ve af talebinde."},
+  {no:83,tr:"Er-Raûf",ar:"الرَّؤُوفُ",mean:"Pek şefkatli",ebced:286,adet:286,cat:"rahmet",fayda:"Şefkat kazanmak; mahlûkata merhamet gözüyle bakmak."},
+  {no:84,tr:"Mâlikü'l-Mülk",ar:"مَالِكُ الْمُلْكِ",mean:"Mülkün gerçek sahibi",ebced:212,adet:212,cat:"celal",fayda:"Servet ve mülk için; kaynaklara erişim."},
+  {no:85,tr:"Zü'l-Celâl",ar:"ذُو الْجَلَالِ",mean:"Azamet ve ikram sahibi",ebced:1100,adet:100,cat:"celal",fayda:"Büyük istekler; Allah'ın huzuruna azametle yönelmek."},
+  {no:86,tr:"El-Muksit",ar:"الْمُقْسِطُ",mean:"Tam adâletle hükmeden",ebced:209,adet:209,cat:"ilim",fayda:"Adaletsizliğe karşı; hak arayan kişiler için."},
+  {no:87,tr:"El-Câmi'",ar:"الْجَامِعُ",mean:"Her şeyi bir araya getiren",ebced:114,adet:114,cat:"celal",fayda:"Dağılan şeyleri toplamak; birlik ve beraberlik için."},
+  {no:88,tr:"El-Ganî",ar:"الْغَنِيُّ",mean:"Hiçbir şeye muhtaç olmayan, zengin",ebced:1060,adet:1000,cat:"ruzik",fayda:"Maddi bağımlılıktan kurtulmak; gerçek zenginliği bulmak."},
+  {no:89,tr:"El-Mugnî",ar:"الْمُغْنِي",mean:"Dilediğini zengin eden",ebced:1100,adet:1000,cat:"ruzik",fayda:"Fakirliği gidermek; rızık kapılarını açmak için."},
+  {no:90,tr:"El-Mâni'",ar:"الْمَانِعُ",mean:"Dilediğini engelleyen, koruyan",ebced:161,adet:161,cat:"kudret",fayda:"Zararlı şeylerden korunmak; bela ve musibeti defetmek."},
+  {no:91,tr:"Ed-Dârr",ar:"الضَّارُّ",mean:"Zarar verdiğini zarar veren",ebced:1001,adet:1001,cat:"celal",fayda:"Kötülükleri uzaklaştırmak; nefsi terbiye etmek için."},
+  {no:92,tr:"En-Nâfi'",ar:"النَّافِعُ",mean:"Fayda verdiğini fayda veren",ebced:201,adet:201,cat:"rahmet",fayda:"Faydalı işler; hayır üzere yaşamak için."},
+  {no:93,tr:"En-Nûr",ar:"النُّورُ",mean:"Nurların nuru, her şeyi aydınlatan",ebced:256,adet:256,cat:"rahmet",fayda:"Kalp nuru; feraset ve basiret artışı için."},
+  {no:94,tr:"El-Hâdî",ar:"الْهَادِي",mean:"Dilediğini hidayete erdiren",ebced:20,adet:20,cat:"rahmet",fayda:"Hidayet için; yolunu şaşıranlar için okunur."},
+  {no:95,tr:"El-Bedî'",ar:"الْبَدِيعُ",mean:"Eşsiz ve örneği olmayan şekilde yaratan",ebced:86,adet:86,cat:"celal",fayda:"Yaratıcılık; sanatsal çalışmalar için ilham kapısı."},
+  {no:96,tr:"El-Bâkî",ar:"الْبَاقِي",mean:"Varlığının sonu olmayan, ebedî",ebced:113,adet:113,cat:"celal",fayda:"Geçiciye bağlanmamak; ölümsüz sevgiliye yönelmek."},
+  {no:97,tr:"El-Vâris",ar:"الْوَارِثُ",mean:"Her şeyin gerçek mirasçısı",ebced:707,adet:707,cat:"celal",fayda:"Mal kaybı ardından yeni kapılar; miras meselelerinde."},
+  {no:98,tr:"Er-Reşîd",ar:"الرَّشِيدُ",mean:"Doğru yolu gösteren, her işi doğru yapan",ebced:514,adet:514,cat:"ilim",fayda:"Reşit ve olgun karar vermek; yanlışlardan dönmek."},
+  {no:99,tr:"Es-Sabûr",ar:"الصَّبُورُ",mean:"Cezayı aceleye getirmeyen, çok sabırlı",ebced:298,adet:298,cat:"rahmet",fayda:"Sabır ve tahammül; zorluklar içinde sebat etmek."}
+];
+
+/* ══════════════════════════════════════
+   DATA — KUR'AN DUALARI
+══════════════════════════════════════ */
+var duaData = [
+  {no:1,sure:"Fâtiha",ayet:"1:6-7",cat:"hidayet",ar:"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",meal:"Bizi doğru yola ilet; nimet verdiklerinin yoluna.",fayda:"Günde en az 17 kez okunur. Hidayet talebinin özüdür. Karar anlarında yoğunlaşarak okunur."},
+  {no:2,sure:"Fâtiha",ayet:"1:2-4",cat:"hamd",ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَنِ الرَّحِيمِ",meal:"Hamd âlemlerin Rabbi Allah'adır.",fayda:"Her hayrın başında okunur. Şükür ve hamdın en kâmil ifadesidir."},
+  {no:3,sure:"Bakara",ayet:"2:127",cat:"dua",ar:"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",meal:"Rabbimiz! Bizden kabul et; sen Semi'sin, Alîm'sin.",fayda:"Hz. İbrahim ve İsmail'in Kâbe'yi inşa ederken duasıdır. Her ibadetin ardından okunur."},
+  {no:4,sure:"Bakara",ayet:"2:128",cat:"nesil",ar:"رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً",meal:"Bizi sana teslim olanlardan kıl; neslimizden de sana teslim bir ümmet çıkar.",fayda:"Hz. İbrahim'in nesil duasıdır. Aile ve gelecek nesil için okunur."},
+  {no:5,sure:"Bakara",ayet:"2:201",cat:"dua",ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",meal:"Rabbimiz! Dünyada iyilik, âhirette iyilik ver; bizi ateş azabından koru.",fayda:"En yaygın Kur'an duası; dünya ve âhireti dengeleyen özlü dua."},
+  {no:6,sure:"Bakara",ayet:"2:250",cat:"sabir",ar:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا",meal:"Rabbimiz! Üzerimize sabır yağdır, ayaklarımızı sabit kıl ve bize yardım et.",fayda:"Tâlût ordusunun duasıdır. Mücadele ve zorlu anlarda okunur."},
+  {no:7,sure:"Bakara",ayet:"2:286a",cat:"tevbe",ar:"رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا",meal:"Rabbimiz! Unutan veya yanılan olursak bizi sorumlu tutma.",fayda:"Hadise göre her okunduğunda Allah 'evet' der. Hata ve unutkanlık için güçlü sığınak."},
+  {no:8,sure:"Bakara",ayet:"2:286b",cat:"koruma",ar:"رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا",meal:"Bize gücümüzün yetmeyeceği yükü yükleme; affet, bağışla, merhamet et.",fayda:"Ağır sorumlulukta ve bunaltıcı anlarda okunur."},
+  {no:9,sure:"Bakara",ayet:"2:186",cat:"dua",ar:"فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",meal:"Ben pek yakınım; dua ettiğinde dua edenin duasına karşılık veririm.",fayda:"Duanın kabul edileceğinin garantisidir. Ümitsizlikte ve dualar yanıtsız göründüğünde okunur."},
+  {no:10,sure:"Âl-i İmrân",ayet:"3:8",cat:"hidayet",ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً",meal:"Rabbimiz! Kalplerimizi kaydırma; katından bize rahmet bağışla.",fayda:"İman sonrası kalbin korunması için; şüphe ve sapkınlıktan kurtulmak için her sabah okunur."},
+  {no:11,sure:"Âl-i İmrân",ayet:"3:16",cat:"tevbe",ar:"رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",meal:"Rabbimiz! Biz iman ettik; günahlarımızı bağışla ve bizi ateşten koru.",fayda:"İman ve af talebini bir arada barındırır. Her gün okunabilir."},
+  {no:12,sure:"Âl-i İmrân",ayet:"3:26-27",cat:"ruzik",ar:"قُلِ اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَن تَشَاءُ",meal:"De ki: Ey mülkün sahibi! Dilediğine mülk verirsin.",fayda:"Mülk, makam ve rızık için; kapıların kapandığı anlarda okunur."},
+  {no:13,sure:"Âl-i İmrân",ayet:"3:38",cat:"nesil",ar:"رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ",meal:"Rabbim! Katından bana temiz bir nesil bağışla; sen duayı işitensin.",fayda:"Hz. Zekeriyya'nın duasıdır. Hayırlı evlat için sıkça okunur."},
+  {no:14,sure:"Âl-i İmrân",ayet:"3:147",cat:"tevbe",ar:"رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا وَثَبِّتْ أَقْدَامَنَا",meal:"Rabbimiz! Günahlarımızı ve aşırılıklarımızı bağışla; ayaklarımızı sabit kıl.",fayda:"Ölçüyü kaçırdığında; tevbe ile birlikte sebat istemek için."},
+  {no:15,sure:"Âl-i İmrân",ayet:"3:173",cat:"tevekk",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",meal:"Allah bize yeter; O ne güzel vekildir.",fayda:"En güçlü tevekkül cümlelerinden biri. Her zorlukta ve korkuda sığınılan kısa dua."},
+  {no:16,sure:"Âl-i İmrân",ayet:"3:191-194",cat:"dua",ar:"رَبَّنَا مَا خَلَقْتَ هَذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",meal:"Rabbimiz! Bunu boş yere yaratmadın; bizi ateşten koru.",fayda:"Ulu'l-elbâb'ın tefekkür duasıdır. Anlam arayışında okunur."},
+  {no:17,sure:"Nisâ",ayet:"4:75",cat:"koruma",ar:"رَبَّنَا أَخْرِجْنَا مِنْ هَذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا وَاجْعَل لَّنَا وَلِيًّا",meal:"Rabbimiz! Halkı zalim olan bu şehirden bizi çıkar; katından bir yardımcı gönder.",fayda:"Mazlumların duasıdır. Baskıcı ortamdan kurtulmak için."},
+  {no:18,sure:"En'âm",ayet:"6:79",cat:"hidayet",ar:"إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا",meal:"Ben yüzümü hanif olarak gökleri ve yeri yaratana çevirdim.",fayda:"Hz. İbrahim'in tevhid ilanıdır. Namaza başlarken tevhidi tazelemek için."},
+  {no:19,sure:"En'âm",ayet:"6:162-163",cat:"hamd",ar:"إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ",meal:"Namazım, kurbanım, hayatım ve ölümüm âlemlerin Rabbi Allah içindir.",fayda:"Hz. İbrahim'in adanmışlık beyanıdır. Kulluk bilincini tazelemek için."},
+  {no:20,sure:"A'râf",ayet:"7:23",cat:"sifa",ar:"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",meal:"Rabbimiz! Biz kendimize zulmettik; bağışlamazsan hüsrana uğrayanlardan oluruz.",fayda:"Hz. Âdem ve Havva'nın duasıdır. Kendi hatasından düşülen sıkıntı için."},
+  {no:21,sure:"A'râf",ayet:"7:89",cat:"koruma",ar:"رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ",meal:"Rabbimiz! Bizimle kavmimiz arasında hak ile hükmet.",fayda:"Hz. Şuayb'ın duasıdır. Anlaşmazlıklarda Allah'ı hakem kılmak için."},
+  {no:22,sure:"A'râf",ayet:"7:126",cat:"sabir",ar:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ",meal:"Rabbimiz! Üzerimize sabır yağdır ve bizi Müslümanlar olarak vefat ettir.",fayda:"Sihirbazların iman edince söylediği duadır. Hüsnü hâtime ve imanla ölmek için."},
+  {no:23,sure:"A'râf",ayet:"7:151",cat:"tevbe",ar:"رَبِّ اغْفِرْ لِي وَلِأَخِي وَأَدْخِلْنَا فِي رَحْمَتِكَ",meal:"Rabbim! Beni ve kardeşimi bağışla; bizi rahmetine dahil et.",fayda:"Hz. Musa'nın kardeşi için af duasıdır. Kendisi ve sevdikleri için."},
+  {no:24,sure:"Hûd",ayet:"11:47",cat:"tevekk",ar:"رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ",meal:"Rabbim! Bilmediğim şeyi senden istemekten sana sığınırım.",fayda:"Hz. Nuh'un duasıdır. Cahilce istek yapmaktan sakınmak; takdire rıza için."},
+  {no:25,sure:"Hûd",ayet:"11:88",cat:"tevekk",ar:"وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ",meal:"Benim başarım ancak Allah'ın yardımıyla olur; O'na tevekkül ettim.",fayda:"Hz. Şuayb'ın sözüdür. Başarıyı Allah'a atfetmek; gurur yerine tevazu için."},
+  {no:26,sure:"Yûsuf",ayet:"12:33",cat:"koruma",ar:"رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ مِمَّا يَدْعُونَنِي وَإِلَّا تَصْرِفْ عَنِّي كَيْدَهُنَّ أَصْبُ",meal:"Rabbim! Hapishane, beni davet ettiklerinden daha sevimlidir.",fayda:"Hz. Yusuf'un fitneden sığınma duasıdır. Nefse güvenmeyip Allah'a sığınmak için."},
+  {no:27,sure:"Yûsuf",ayet:"12:86",cat:"sabir",ar:"إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",meal:"Ben sıkıntımı ve hüznümü yalnızca Allah'a şikâyet ediyorum.",fayda:"Hz. Yakub'un derin kederini Allah'a açmasıdır. Hüzünde insanlara değil Allah'a yönelmek."},
+  {no:28,sure:"Yûsuf",ayet:"12:101",cat:"hamd",ar:"رَبِّ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",meal:"Rabbim! Beni Müslüman olarak vefat ettir ve sâlihler arasına kat.",fayda:"Hz. Yusuf'un hüsnü hâtime duasıdır. İmanla ölmek için her zaman okunabilir."},
+  {no:29,sure:"İbrahim",ayet:"14:35",cat:"koruma",ar:"رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَن نَّعْبُدَ الْأَصْنَامَ",meal:"Rabbim! Bu şehri güvenli kıl; beni ve oğullarımı putlara tapmaktan uzak tut.",fayda:"Hz. İbrahim'in Mekke için duasıdır. Şehrin ve aile ortamının korunması için."},
+  {no:30,sure:"İbrahim",ayet:"14:40-41",cat:"nesil",ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",meal:"Rabbim! Beni ve neslimden gelenleri namazı dosdoğru kılanlardan eyle.",fayda:"Hz. İbrahim'in nesil ve namaz duasıdır. Çocukların ibadete bağlı olması için."},
+  {no:31,sure:"Kehf",ayet:"18:10",cat:"hidayet",ar:"رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",meal:"Rabbimiz! Katından bize rahmet ver; işimizden bize doğruluk hazırla.",fayda:"Kehf ashabının mağara duasıdır. Zor kararlar ve sığınak arama anlarında okunur."},
+  {no:32,sure:"Kehf",ayet:"18:24",cat:"hidayet",ar:"وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ وَقُلْ عَسَىٰ أَن يَهْدِيَنِ رَبِّي رَشَدًا",meal:"Unuttuğunda Rabbini zikret ve 'Rabbimin beni daha doğruya ereştireceğini umuyorum' de.",fayda:"Gaflet anında zikre dönmek; her hatırlayışı yeniden başlangıç saymak için."},
+  {no:33,sure:"Meryem",ayet:"19:4-6",cat:"nesil",ar:"رَبِّ إِنِّي وَهَنَ الْعَظْمُ مِنِّي وَلَمْ أَكُن بِدُعَائِكَ رَبِّ شَقِيًّا فَهَبْ لِي وَلِيًّا",meal:"Rabbim! Kemiklerim gevşedi; sana dua etmekle hiç bedbaht olmadım; bir veli bağışla.",fayda:"Hz. Zekeriyya'nın yaşlılık ve evlat duasıdır. Ümitsiz görünen durumlarda talep için."},
+  {no:34,sure:"Tâhâ",ayet:"20:25-28",cat:"dua",ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي",meal:"Rabbim! Göğsümü genişlet, işimi kolaylaştır, dilimdeki düğümü çöz.",fayda:"Hz. Musa'nın peygamberlik başlangıç duasıdır. Sunum, konuşma ve sınav için en çok başvurulan dua."},
+  {no:35,sure:"Tâhâ",ayet:"20:114",cat:"sabir",ar:"رَّبِّ زِدْنِي عِلْمًا",meal:"Rabbim! İlmimi artır.",fayda:"En kısa ve özlü Kur'an dualarından biri. İlim ve kavrayış için her zaman okunur."},
+  {no:36,sure:"Enbiyâ",ayet:"21:83",cat:"sifa",ar:"أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",meal:"Bana zarar dokundu; sen merhametlilerin en merhametlisisin.",fayda:"Hz. Eyyûb'un hastalık duasıdır. Ağır ve uzun süren hastalıkta şifâ için."},
+  {no:37,sure:"Enbiyâ",ayet:"21:87",cat:"tevbe",ar:"لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",meal:"Senden başka ilâh yoktur, seni tenzih ederim; ben zalimlerdendim.",fayda:"Hz. Yunus'un duasıdır (Duâ-yı Yûnus). Çıkış yolunun görülmediği en zor anlarda en güçlü dua."},
+  {no:38,sure:"Enbiyâ",ayet:"21:89",cat:"nesil",ar:"رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ",meal:"Rabbim! Beni yalnız bırakma; sen mirasçıların en hayırlısısın.",fayda:"Hz. Zekeriyya'nın yalnızlık duasıdır. Çocuk, dost ve yardımcı istemek için."},
+  {no:39,sure:"Mü'minûn",ayet:"23:29",cat:"koruma",ar:"رَّبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ",meal:"Rabbim! Beni bereketli bir konağa indir.",fayda:"Hz. Nuh'un gemiden inerken duasıdır. Yeni bir yere taşınırken, seyahatte okunur."},
+  {no:40,sure:"Mü'minûn",ayet:"23:97-98",cat:"koruma",ar:"رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ أَن يَحْضُرُونِ",meal:"Rabbim! Şeytanların vesveselerinden ve yanımda bulunmalarından sana sığınırım.",fayda:"Vesvese ve kötü düşüncelerden korunmak; ibadet anlarında okunur."},
+  {no:41,sure:"Mü'minûn",ayet:"23:118",cat:"tevbe",ar:"رَّبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",meal:"Rabbim! Bağışla, merhamet et; sen merhametlilerin en hayırlısısın.",fayda:"Kısa ve yoğun mağfiret duasıdır. Her hata sonrasında, secde halinde okunur."},
+  {no:42,sure:"Furkân",ayet:"25:74",cat:"nesil",ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",meal:"Rabbimiz! Eşlerimizden ve nesillerimizden gözümüzün nuru olanlar bağışla; bizi önder kıl.",fayda:"Rahmânın kullarının duasıdır. Mutlu aile, güzel nesil ve liderlik için."},
+  {no:43,sure:"Şuarâ",ayet:"26:78-82",cat:"sifa",ar:"الَّذِي خَلَقَنِي فَهُوَ يَهْدِينِ وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ",meal:"O beni yarattı ve yol gösterir; hastalandığımda O beni şifâlandırır.",fayda:"Hz. İbrahim'in iman ve şifâ beyanıdır. Hastalıkta Allah'ın şifâ vereceğine iman için."},
+  {no:44,sure:"Şuarâ",ayet:"26:83-87",cat:"dua",ar:"رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ وَاجْعَل لِّي لِسَانَ صِدْقٍ",meal:"Rabbim! Bana hikmet ver, sâlihler arasına kat, doğru bir dil bırak.",fayda:"Hz. İbrahim'in hikmet ve iz duasıdır. Hayırlı iz bırakmak; güzel hatırlanmak için."},
+  {no:45,sure:"Şuarâ",ayet:"26:169",cat:"koruma",ar:"رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ",meal:"Rabbim! Beni ve ailemi onların yaptıklarından kurtar.",fayda:"Hz. Lût'un duasıdır. Fesad ortamından aile bireylerini korumak için."},
+  {no:46,sure:"Neml",ayet:"27:19",cat:"hamd",ar:"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ",meal:"Rabbim! Bana ve ana-babama verdiğin nimetine şükretmemi ilham et.",fayda:"Hz. Süleyman'ın karınca sesini duyunca okuduğu duadır. Nimetin farkında olmak için."},
+  {no:47,sure:"Kasas",ayet:"28:16",cat:"tevbe",ar:"رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي",meal:"Rabbim! Ben kendime zulmettim; beni bağışla.",fayda:"Hz. Musa'nın en kısa tevbe duasıdır. Anlık hata ve pişmanlık için."},
+  {no:48,sure:"Kasas",ayet:"28:24",cat:"ruzik",ar:"رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",meal:"Rabbim! Bana indireceğin hayra muhtacım.",fayda:"Hz. Musa'nın aç ve yorgun iken duasıdır. Yoksulluk ve ihtiyaç anında okunur."},
+  {no:49,sure:"Ankebût",ayet:"29:30",cat:"koruma",ar:"رَبِّ انصُرْنِي عَلَى الْقَوْمِ الْمُفْسِدِينَ",meal:"Rabbim! Bana bozguncular topluluğuna karşı yardım et.",fayda:"Hz. Lût'un duasıdır. Fesad ehline karşı korunmak için."},
+  {no:50,sure:"Zümer",ayet:"39:53",cat:"tevbe",ar:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",meal:"Allah'ın rahmetinden umut kesmeyin; Allah günahların hepsini bağışlar.",fayda:"Ümitsizliğe karşı en güçlü ilâhî müjde. Büyük günahların ardından pişmanlıkla okunur."},
+  {no:51,sure:"Mü'min",ayet:"40:44",cat:"tevekk",ar:"وَأُفَوِّضُ أَمْرِي إِلَى اللَّهِ إِنَّ اللَّهَ بَصِيرٌ بِالْعِبَادِ",meal:"İşimi Allah'a bırakıyorum; Allah kulları hakkında görücüdür.",fayda:"Tam teslimiyeti ifade eder. Ağır kararlar sonrası okunur."},
+  {no:52,sure:"Şûrâ",ayet:"42:10",cat:"tevekk",ar:"ذَٰلِكُمُ اللَّهُ رَبِّي عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ",meal:"İşte bu Allah'tır, Rabbimdir; O'na tevekkül ettim, O'na dönerim.",fayda:"Tevekkülü pekiştirmek; kararların ardından okunur."},
+  {no:53,sure:"Zuhruf",ayet:"43:13-14",cat:"sabir",ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",meal:"Bunu bize boyun eğdireni tesbih ederiz; Rabbimize döneceğiz.",fayda:"Taşıta binerken okunan duadır. Yolculuklarda Allah'a hamd için."},
+  {no:54,sure:"Ahkâf",ayet:"46:15",cat:"hamd",ar:"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ وَأَنْ أَعْمَلَ صَالِحًا وَأَصْلِحْ لِي ذُرِّيَّتِي",meal:"Rabbim! Nimetine şükretmemi ilham et; nesliм i ıslah et.",fayda:"Kırk yaşa girince okunması tavsiye edilir. Olgunluk ve şükür duası."},
+  {no:55,sure:"Haşr",ayet:"59:10",cat:"dua",ar:"رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",meal:"Rabbimiz! Bizi ve imanda önce geçen kardeşlerimizi bağışla.",fayda:"Vefat etmiş mümin kardeşler için; ümmet kardeşliğini besler."},
+  {no:56,sure:"Mümtehine",ayet:"60:4",cat:"tevekk",ar:"رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ",meal:"Rabbimiz! Sana tevekkül ettik, sana döndük; dönüş sanadır.",fayda:"Hz. İbrahim ve beraberindekilerden güzel örnek. Teslimiyeti pekiştirmek için."},
+  {no:57,sure:"Mümtehine",ayet:"60:5",cat:"koruma",ar:"رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا",meal:"Rabbimiz! Bizi inkârcılar için fitne kılma; bizi bağışla.",fayda:"Baskı altındaki inançlı topluluğun duasıdır."},
+  {no:58,sure:"Saf",ayet:"61:13",cat:"sabir",ar:"نَصْرٌ مِّنَ اللَّهِ وَفَتْحٌ قَرِيبٌ",meal:"Allah'tan yardım ve yakın bir fetih.",fayda:"Ümitsizlikte ve uzun bekleyişlerde okunur; yakın zaferin müjdesidir."},
+  {no:59,sure:"Tahrîm",ayet:"66:8",cat:"hidayet",ar:"رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا",meal:"Rabbimiz! Nurumuzu tamamla, bizi bağışla.",fayda:"Kıyamette müminlerin söyleyeceği dua. Dünyada ve âhirette nurlanmak için."},
+  {no:60,sure:"Nûh",ayet:"71:10-12",cat:"ruzik",ar:"اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا يُرْسِلِ السَّمَاءَ مِدْرَارًا",meal:"Rabbinizden bağış dileyin; O Gaffâr'dır; size bol yağmur ve mallar verir.",fayda:"İstiğfar bereket getirir; kuraklık ve darlıkta istiğfara yönelmek için."},
+  {no:61,sure:"Nûh",ayet:"71:26-28",cat:"dua",ar:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا",meal:"Rabbim! Beni, ana-babamı, mü'min olarak evime girenleri bağışla.",fayda:"Hz. Nuh'un kapsamlı mağfiret duasıdır. Aile ve tüm müminler için."},
+  {no:62,sure:"Müzzemmil",ayet:"73:9",cat:"tevekk",ar:"رَبُّ الْمَشْرِقِ وَالْمَغْرِبِ لَا إِلَهَ إِلَّا هُوَ فَاتَّخِذْهُ وَكِيلًا",meal:"Doğunun ve batının Rabbi; O'ndan başka ilâh yoktur; O'nu vekil tut.",fayda:"Tam tevekkülün zihinsel adımı; her işi Allah'a bırakmak için."},
+  {no:63,sure:"İnşirâh",ayet:"94:5-6",cat:"sabir",ar:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا إِنَّ مَعَ الْعُسْرِ يُسْرًا",meal:"Güçlükle beraber kolaylık vardır; evet güçlükle beraber kolaylık vardır.",fayda:"İki kez tekrar; ilâhî teselli. Her sıkıntıda sabır ve umut için."},
+  {no:64,sure:"Felak",ayet:"113:1-5",cat:"koruma",ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ",meal:"De ki: Yarattıklarının şerrinden sabahın Rabbine sığınırım.",fayda:"Her sabah-akşam 3'er kez okunması tavsiye edilir. Sihir, haset ve kötülükten korunmak için."},
+  {no:65,sure:"Nâs",ayet:"114:1-6",cat:"koruma",ar:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَهِ النَّاسِ",meal:"De ki: İnsanların Rabbine, Melikine, İlâhına sığınırım.",fayda:"Vesvese ve insan şerrinden korunmak. Her sabah-akşam ve yatarken 3 kez okunur."},
+  {no:66,sure:"Ra'd",ayet:"13:28",cat:"dua",ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",meal:"Haberiniz olsun; kalpler ancak Allah'ı zikirle huzur bulur.",fayda:"Zikrin kalp üzerindeki etkisinin ilâhî beyanı. Kaygı ve huzursuzlukta zikre başlarken okunur."},
+  {no:67,sure:"Talâk",ayet:"65:3",cat:"ruzik",ar:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ",meal:"Kim Allah'a tevekkül ederse O, ona yeter; Allah işini mutlaka gerçekleştirir.",fayda:"Tevekkülün karşılığının garantisi. Rızık endişesi ve imkânsızlık anında okunur."},
+  {no:68,sure:"Sâd",ayet:"38:35",cat:"dua",ar:"رَبِّ اغْفِرْ لِي وَهَبْ لِي مُلْكًا لَّا يَنبَغِي لِأَحَدٍ إِنَّكَ أَنتَ الْوَهَّابُ",meal:"Rabbim! Beni bağışla ve benzersiz bir mülk bağışla; sen Vehhâb'sın.",fayda:"Hz. Süleyman'ın tevazu ve mülk duasıdır. İstek ile teslimiyeti birleştirmek için."},
+  {no:69,sure:"Sâffât",ayet:"37:100",cat:"nesil",ar:"رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",meal:"Rabbim! Bana sâlihlerden bir evlat bağışla.",fayda:"Hz. İbrahim'in en kısa nesil duasıdır. Hayırlı evlat istemek için."},
+  {no:70,sure:"Zümer",ayet:"39:10",cat:"sabir",ar:"إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ",meal:"Sabredenler; ecirlerini hesapsız alırlar.",fayda:"Sabırsızlık anında teselli; sabrın karşılığının sınırsız olduğunun müjdesi."},
+  {no:71,sure:"Âl-i İmrân",ayet:"3:193",cat:"dua",ar:"رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ فَآمَنَّا فَاغْفِرْ لَنَا",meal:"Rabbimiz! İmana çağıran bir davetçi işittik ve iman ettik; günahlarımızı bağışla.",fayda:"İman ve af talebini birleştiren kapsamlı dua."},
+  {no:72,sure:"İsrâ",ayet:"17:24",cat:"nesil",ar:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",meal:"Rabbim! Onlar beni küçükken nasıl yetiştirdilerse sen de onlara öylece merhamet et.",fayda:"Anne-baba için en meşhur kısa duadır. Her namazdan sonra okunur."},
+  {no:73,sure:"İsrâ",ayet:"17:80",cat:"dua",ar:"رَّبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي سُلْطَانًا نَّصِيرًا",meal:"Rabbim! Beni doğruluk girişiyle girdir, doğruluk çıkışıyla çıkar.",fayda:"Yeni bir işe girerken, kritik geçişlerde okunur."},
+  {no:74,sure:"Bakara",ayet:"2:255",cat:"koruma",ar:"اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",meal:"Allah; O'ndan başka ilâh yoktur; diridir, kayyûmdur.",fayda:"Âyetü'l-Kürsî. Sabah-akşam ve yatarken okunması her türlü belâdan koruma için."},
+  {no:75,sure:"Yûnus",ayet:"10:85-86",cat:"koruma",ar:"رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ",meal:"Rabbimiz! Bizi zalimler için fitne kılma; rahmetinle bizi kurtar.",fayda:"Baskı ve zulüm altında kimliğini korumak için okunur."},
+  {no:76,sure:"Zümer",ayet:"39:22",cat:"hidayet",ar:"أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ فَهُوَ عَلَى نُورٍ مِّن رَّبِّهِ",meal:"Allah'ın göğsünü İslâm'a açtığı kimse, Rabbinden bir nur üzerinde değil midir?",fayda:"Kalp açıklığının nimetidir. Şerh-i sadr için dua ederken tefekkür edilir."},
+  {no:77,sure:"Mü'minûn",ayet:"23:109-111",cat:"sabir",ar:"رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ",meal:"Rabbimiz! İman ettik; bağışla ve merhamet et; sen merhametlilerin en hayırlısısın.",fayda:"Alay edilen müminlerin duasıdır. Zorluklara ve aşağılamalara karşı sabır için."},
+  {no:78,sure:"Hacc",ayet:"22:77-78",cat:"dua",ar:"رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا",meal:"Rabbimiz! Bizi sana teslim olanlardan kıl; ibadetlerimizi göster; tevbemizi kabul et.",fayda:"Hz. İbrahim'in ibadet ve teslimiyet duasıdır. İbadeti öğrenmek için."},
+  {no:79,sure:"Nisâ",ayet:"4:32",cat:"ruzik",ar:"وَاسْأَلُوا اللَّهَ مِن فَضْلِهِ",meal:"Allah'tan O'nun lütfundan isteyin.",fayda:"Rızık için doğrudan Allah'a yönelmek; kullardan değil Allah'tan istemek."},
+  {no:80,sure:"Hûd",ayet:"11:6",cat:"ruzik",ar:"وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",meal:"Yerde hiçbir canlı yoktur ki rızkı Allah'a ait olmasın.",fayda:"Rızık endişesine karşı kalbi teskin; tevekkül için okunur."},
+  {no:81,sure:"Mâide",ayet:"5:83",cat:"hidayet",ar:"رَبَّنَا آمَنَّا فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",meal:"Rabbimiz! İman ettik; bizi şahitler ile yaz.",fayda:"Hakka teslim olmak ve şahitler arasında olmak için."},
+  {no:82,sure:"Mâide",ayet:"5:114",cat:"ruzik",ar:"اللَّهُمَّ رَبَّنَا أَنزِلْ عَلَيْنَا مَائِدَةً مِّنَ السَّمَاءِ",meal:"Allah'ım! Üzerimize gökten bir sofra indir; bayram ve ayet olsun.",fayda:"Hz. İsa'nın havarilerinin duasıdır. Bereket ve topluluk rızkı için."},
+  {no:83,sure:"A'râf",ayet:"7:155-156",cat:"hidayet",ar:"أَنتَ وَلِيُّنَا فَاغْفِرْ لَنَا وَارْحَمْنَا وَاكْتُبْ لَنَا فِي الدُّنْيَا حَسَنَةً",meal:"Sen bizim velîmizsin; bağışla, merhamet et; dünyada iyilik yaz bize.",fayda:"Hz. Musa'nın toplumu için duasıdır. Ümmet için, topluca af ve iyilik için."},
+  {no:84,sure:"Enbiyâ",ayet:"21:112",cat:"dua",ar:"رَبِّ احْكُم بِالْحَقِّ وَرَبُّنَا الرَّحْمَنُ الْمُسْتَعَانُ",meal:"Rabbim! Hak ile hükmet; Rabbimiz Rahmân, söylediklerinize karşı yardım istenendir.",fayda:"Haksız ithamlar karşısında; iftiraya uğrayanlar için sığınak."},
+  {no:85,sure:"İbrahim",ayet:"14:41",cat:"dua",ar:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",meal:"Rabbimiz! Hesap kurulduğu günde beni, ana-babamı ve müminleri bağışla.",fayda:"Hz. İbrahim'in anne-baba dahil müminler için kapsamlı af duasıdır."},
+  {no:86,sure:"Mü'min",ayet:"40:8-9",cat:"dua",ar:"رَبَّنَا وَأَدْخِلْهُمْ جَنَّاتِ عَدْنٍ الَّتِي وَعَدتَّهُمْ وَمَن صَلَحَ مِنْ آبَائِهِمْ",meal:"Rabbimiz! Onları ebeveynleriyle ve nesilleriyle Adn cennetlerine koy.",fayda:"Meleklerin müminler için yaptığı duadır. Tüm ailenin cennette toplanması için."},
+  {no:87,sure:"Tahrîm",ayet:"66:8b",cat:"dua",ar:"رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",meal:"Rabbimiz! Nurumuzu tamamla, bizi bağışla; sen her şeye kâdirsin.",fayda:"Hem dünyada hem âhirette nurlanmak için okunur."},
+  {no:88,sure:"Mü'min",ayet:"40:65",cat:"hamd",ar:"هُوَ الْحَيُّ لَا إِلَهَ إِلَّا هُوَ فَادْعُوهُ مُخْلِصِينَ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",meal:"O diridir; ihlâslı olarak O'na dua edin. Hamd âlemlerin Rabbi Allah'adır.",fayda:"Tevhidi ve ihlâslı duayı birleştiren ayet. Hâlis niyetle Allah'a yönelmek için."},
+  {no:89,sure:"A'râf",ayet:"7:43",cat:"hamd",ar:"الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِهَذَا وَمَا كُنَّا لِنَهْتَدِيَ لَوْلَا أَنْ هَدَانَا اللَّهُ",meal:"Allah'a hamdolsun ki bizi buna hidayet etti.",fayda:"Cennet ehlinin şükür sözü. Hidayetin yalnızca Allah'tan geldiğini kabul etmek için."},
+  {no:90,sure:"İsrâ",ayet:"17:110",cat:"hamd",ar:"قُلِ ادْعُوا اللَّهَ أَوِ ادْعُوا الرَّحْمَنَ فَلَهُ الْأَسْمَاءُ الْحُسْنَىٰ",meal:"De ki: Allah diye dua edin, Rahmân diye dua edin; en güzel isimler O'nundur.",fayda:"Esmaül Hüsna'nın Kur'ânî dayanağı. Her isimle yapılan duanın meşruiyeti."},
+  {no:91,sure:"Bakara",ayet:"2:285",cat:"koruma",ar:"سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ",meal:"İşittik ve itaat ettik; bağışlamanı dileriz; dönüş sanadır.",fayda:"Bakara son ayetlerinden. Her gece koruma ve kulluk tazeleмek için."},
+  {no:92,sure:"Âl-i İmrân",ayet:"3:53",cat:"hidayet",ar:"رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",meal:"Rabbimiz! İndirdiğine iman ettik ve Resûl'e uyduk; bizi şahitler arasına yaz.",fayda:"Hz. İsa'nın havarilerinin imanı. Peygambere tabi olmak için."},
+  {no:93,sure:"İsrâ",ayet:"17:111",cat:"hamd",ar:"وَقُلِ الْحَمْدُ لِلَّهِ الَّذِي لَمْ يَتَّخِذْ وَلَدًا وَلَمْ يَكُن لَّهُ شَرِيكٌ فِي الْمُلْكِ",meal:"De ki: Evlat edinmeyen, mülkte ortağı olmayan Allah'a hamdolsun.",fayda:"Allah'ın mutlak yüceliğini tescil eden hamd. Tenzih ve yüceltme için."},
+  {no:94,sure:"Nahl",ayet:"16:98",cat:"koruma",ar:"فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",meal:"Kur'an okuyacağın zaman kovulmuş şeytandan Allah'a sığın.",fayda:"Her Kur'an tilavetinin başında okunması gereken eûzü'nün dayanağı."},
+  {no:95,sure:"Zümer",ayet:"39:46",cat:"tevekk",ar:"اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ عَالِمَ الْغَيْبِ أَنتَ تَحْكُمُ بَيْنَ عِبَادِكَ",meal:"Allah'ım! Göklerin yaratıcısı, gaybı bilen! Kulların arasında sen hükmedersin.",fayda:"İhtilaf ve kargaşa anında Allah'ın adaletine teslim olmak için."},
+  {no:96,sure:"Kasas",ayet:"28:68-70",cat:"hamd",ar:"وَرَبُّكَ يَخْلُقُ مَا يَشَاءُ وَيَخْتَارُ الْحَمْدُ لِلَّهِ",meal:"Rabbin dilediğini yaratır ve seçer; hamd Allah'adır.",fayda:"Her konuda seçim Allah'a aittir; takdire rıza ve hamdın tevhide bağlanması için."},
+  {no:97,sure:"Sâffât",ayet:"37:180-182",cat:"hamd",ar:"سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ",meal:"İzzet sahibi Rabbini tenzih ederiz; peygamberlere selam; âlemlerin Rabbine hamd.",fayda:"Tesbih, selam ve hamdı birleştiren kapanış. Her mecliste ve ibadetin sonunda okunur."},
+  {no:98,sure:"Mü'minûn",ayet:"23:29",cat:"koruma",ar:"رَّبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ",meal:"Rabbim! Beni bereketli bir konağa indir.",fayda:"Yeni bir yere yerleşirken; seyahat ve taşınmada bereket için."},
+  {no:99,sure:"Âl-i İmrân",ayet:"3:8b",cat:"dua",ar:"وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",meal:"Katından bize rahmet bağışla; sen Vehhâb'sın.",fayda:"Allah'ın lütfunu talep; sıkışık ve kapısız görünen anlarda okunur."},
+  {no:100,sure:"Mü'min",ayet:"40:44b",cat:"tevekk",ar:"وَأُفَوِّضُ أَمْرِي إِلَى اللَّهِ إِنَّ اللَّهَ بَصِيرٌ بِالْعِبَادِ",meal:"İşimi Allah'a bırakıyorum; Allah kulları hakkında görücüdür.",fayda:"Tüm işleri Allah'a havale; sonuçlara rıza göstermek için okunur."}
+];
+
+/* ══════════════════════════════════════
+   LABELS & CLASSES
+══════════════════════════════════════ */
+var esmaCatLabels = {rahmet:"Rahmet",ilim:"İlim",ruzik:"Rızık",kudret:"Kudret",celal:"Celal"};
+var duaCatLabels = {hidayet:"Hidayet",tevbe:"Tevbe",koruma:"Koruma",ruzik:"Rızık",sabir:"Sabır",sifa:"Şifâ",nesil:"Nesil",tevekk:"Tevekkül",hamd:"Hamd",dua:"Genel Dua"};
+
+function ebcedClass(n){
+  if(n<=100) return 'ebced-1';
+  if(n<=500) return 'ebced-2';
+  if(n<=1000) return 'ebced-3';
+  return 'ebced-4';
+}
+
+/* ══════════════════════════════════════
+   RENDER ESMA TABLE
+══════════════════════════════════════ */
+(function(){
+  var tbody = document.getElementById('esma-body');
+  esmaData.forEach(function(d){
+    var tr = document.createElement('tr');
+    tr.className = 'data-row';
+    tr.setAttribute('data-cat', d.cat);
+    tr.setAttribute('data-search', (d.tr+' '+d.mean).toLowerCase());
+    tr.innerHTML =
+      '<td class="c-no">'+d.no+'</td>'+
+      '<td class="c-name">'+d.tr+'</td>'+
+      '<td><span class="badge b-'+d.cat+'">'+esmaCatLabels[d.cat]+'</span></td>'+
+      '<td class="c-ar">'+d.ar+'</td>'+
+      '<td class="c-mean">'+d.mean+'</td>'+
+      '<td class="c-ebced"><span class="'+ebcedClass(d.ebced)+'">'+d.ebced+'</span></td>'+
+      '<td class="c-adet">'+d.adet.toLocaleString('tr-TR')+'</td>'+
+      '<td class="c-fayda">'+d.fayda+'</td>';
+    tbody.appendChild(tr);
+  });
+})();
+
+/* ══════════════════════════════════════
+   RENDER DUA TABLE
+══════════════════════════════════════ */
+(function(){
+  var tbody = document.getElementById('dua-body');
+  duaData.forEach(function(d){
+    var tr = document.createElement('tr');
+    tr.className = 'data-row';
+    tr.setAttribute('data-cat', d.cat);
+    tr.setAttribute('data-search', (d.sure+' '+d.meal+' '+d.fayda).toLowerCase());
+    tr.innerHTML =
+      '<td class="c-no">'+d.no+'</td>'+
+      '<td class="c-sure">'+d.sure+'</td>'+
+      '<td class="c-ref">'+d.ayet+'</td>'+
+      '<td><span class="badge b-'+d.cat+'">'+duaCatLabels[d.cat]+'</span></td>'+
+      '<td class="c-ar">'+d.ar+'</td>'+
+      '<td class="c-meal">'+d.meal+'</td>'+
+      '<td class="c-fayda">'+d.fayda+'</td>';
+    tbody.appendChild(tr);
+  });
+})();
+
+/* ══════════════════════════════════════
+   FILTER FUNCTIONS
+══════════════════════════════════════ */
+function filterEsma(){
+  var q = document.getElementById('esma-search').value.toLowerCase();
+  var cat = document.getElementById('esma-cat').value;
+  var rows = document.querySelectorAll('#esma-body tr');
+  var v = 0;
+  rows.forEach(function(r){
+    var mq = !q || r.getAttribute('data-search').includes(q) || r.textContent.toLowerCase().includes(q);
+    var mc = !cat || r.getAttribute('data-cat') === cat;
+    var show = mq && mc;
+    r.classList.toggle('hidden', !show);
+    if(show) v++;
+  });
+  document.getElementById('esma-count').textContent = v;
+}
+
+function filterDua(){
+  var q = document.getElementById('dua-search').value.toLowerCase();
+  var cat = document.getElementById('dua-cat').value;
+  var rows = document.querySelectorAll('#dua-body tr');
+  var v = 0;
+  rows.forEach(function(r){
+    var mq = !q || r.getAttribute('data-search').includes(q) || r.textContent.toLowerCase().includes(q);
+    var mc = !cat || r.getAttribute('data-cat') === cat;
+    var show = mq && mc;
+    r.classList.toggle('hidden', !show);
+    if(show) v++;
+  });
+  document.getElementById('dua-count').textContent = v;
+}
+
+/* ══════════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════════ */
+function switchTab(tab, btn){
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('panel-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').then(function(reg) {
+      console.log('SW registered:', reg.scope);
+    }).catch(function(err) {
+      console.log('SW failed:', err);
+    });
+  });
+}
+// Handle hash navigation for shortcuts
+window.addEventListener('load', function() {
+  var hash = window.location.hash;
+  if (hash === '#dua') {
+    var btn = document.querySelector('.nav-btn:nth-child(2)');
+    if (btn) btn.click();
+  }
+});
+</script>
+</body>
+</html>
